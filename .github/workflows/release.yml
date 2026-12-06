@@ -551,6 +551,12 @@ jobs:
           else
             : > "$work/SHA256SUMS"
             gh release create "v$VERSION" --repo "$REPO" --title "Open Net Worth $VERSION Beta" --notes "$notes" --latest=false
+            # A just-created release can take a few seconds to resolve by tag: the upload right
+            # after it once failed "release not found" (0.1.77). Wait until it is visible.
+            for i in $(seq 1 12); do
+              gh release view "v$VERSION" --repo "$REPO" >/dev/null 2>&1 && break
+              echo "waiting for v$VERSION to resolve ($i)"; sleep 5
+            done
           fi
           for f in release/*; do
             name="$(basename "$f")"
@@ -560,7 +566,11 @@ jobs:
           done
           cp "$work/SHA256SUMS" release/SHA256SUMS
           cat release/SHA256SUMS
-          gh release upload "v$VERSION" release/* --repo "$REPO" --clobber
+          for i in 1 2 3 4 5; do
+            gh release upload "v$VERSION" release/* --repo "$REPO" --clobber && break
+            [ "$i" -lt 5 ] || exit 1
+            echo "::warning::upload to v$VERSION failed (attempt $i), retrying"; sleep $((i * 10))
+          done
           gh release edit "v$VERSION" --repo "$REPO" --notes "$notes"
       - name: Promote to latest once every platform is on the release
         run: |
