@@ -42,6 +42,14 @@ image also has `latest` and `X.Y` tags (such as `0.1`) that move to each new rel
 can't be undone without restoring a backup, so only let something update these tags automatically
 if you're happy to take every release.
 
+## Guides
+
+Step-by-step posts for the jobs people ask about most:
+
+- [Self-host a personal finance app](https://opennetworth.ai/blog/how-to-self-host-personal-finance-app/): desktop, `onw` server or Docker, and what each costs you in upkeep
+- [Connect your bank: SimpleFIN, Plaid or Enable Banking](https://opennetworth.ai/blog/simplefin-personal-finance/): which connector fits which country, and what each one asks of you
+- [Run Lucius on a local model with Ollama](https://opennetworth.ai/blog/local-llm-personal-finance-ollama/): what a local model can and can't do with your ledger
+
 ## Verifying a release
 
 Every release carries `SHA256SUMS` and a signed `manifest.json`, each with a minisign
